@@ -17,7 +17,8 @@ cd "<output folder>" && agy -p "<task>" --print-timeout 10m --output-format json
 
 - Do not pass `--mode auto`: this account does not have it; the default mode already lets agy save files and run `sips`.
 - The raw image lands in `~/.gemini/antigravity-cli/brain/<conversation_id>/` as JPG at about 1024x1024; ask agy to convert/copy it into the target folder with the exact file name. Then resize yourself to be sure: `sips -s format png -z 800 800 in.png --out out.png` (or `-s format jpeg` for jpg).
-- One image takes about 30-40 seconds. Several images per agy call work (state each file name and prompt as a numbered list); for large batches run a few agy calls in parallel in separate folders, in the background, rather than one huge call that might time out.
+- One image takes about 30-40 seconds. Several images per agy call work (state each file name and prompt as a numbered list).
+- The image model (`gemini-3.1-flash-image` behind the tool) has an account quota that runs out after roughly a dozen images and resets hours later (429 `QUOTA_EXHAUSTED`; agy reports the reset time). Parallel agy calls do not help, they only burn the quota at once. For large batches: run small sequential batches (about 5), tell agy to stop and say QUOTA_EXHAUSTED on a 429, skip files that already exist, and retry in the background after the reset. Tell the user early when a batch will span a quota reset.
 
 ## Writing the prompt
 
