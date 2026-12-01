@@ -64,6 +64,8 @@ one level deep.
 External coding agents (`omp`, `agy`) exist on this machine as optional
 support the user adds when Claude limits run low. Use them only when the user
 asks for them in the current request; never probe whether they are available.
+When omp runs on an NVIDIA NIM model (`nvidia/...`), read `nvidia-nim` first:
+the free key is rate limited per key, so omp workers stay few and watched.
 
 ## Verification
 

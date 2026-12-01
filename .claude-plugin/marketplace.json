@@ -1,12 +1,12 @@
 {
   "name": "batuhan-skills",
   "owner": { "name": "Batuhan Kıskaç" },
-  "metadata": { "description": "Batuhan'ın kişisel Claude Code skill'leri" },
+  "metadata": { "description": "Batuhan's personal Claude Code skills" },
   "plugins": [
     {
       "name": "my-skills",
       "source": "./plugins/my-skills",
-      "description": "Kişisel çalışma skill'leri: orchestrator, team-mode, bug-hunt, model-routing, omp, agy, ikinci-beyin-yaz"
+      "description": "Personal workflow skills: orchestrator, team-mode, bug-hunt, model-routing, omp, nvidia-nim, agy, gorsel-uret, ikinci-beyin-yaz"
     }
   ]
 }

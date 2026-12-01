@@ -67,14 +67,14 @@ def main():
             src = op["edit"]
             r = run(vault, ["note-read", src])
             if r.returncode != 0:
-                print(f"[{n}] note-read başarısız: {src}\n{r.stdout}{r.stderr}")
+                print(f"[{n}] note-read failed: {src}\n{r.stdout}{r.stderr}")
                 return 1
             sha = json.loads(r.stdout)["sha256"]
             req = {"source": src, "expected_sha256": sha, "edits": op["edits"]}
             p = run(vault, ["note-edit", "--file", "-"], json.dumps(req, ensure_ascii=False))
             ok = p.returncode == 0 and status_of(p) in ("written", "unchanged")
         else:
-            print(f"[{n}] bilinmeyen işlem: {list(op)}")
+            print(f"[{n}] unknown operation: {list(op)}")
             return 1
         print(f"[{n}] {src}: {status_of(p)}")
         if not ok:

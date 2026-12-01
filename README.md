@@ -37,8 +37,13 @@ summary:
 | [`model-routing`](plugins/my-skills/skills/model-routing/SKILL.md) | Chooses a model for every subagent: small model for mechanical, fully specified work; mid-tier for normal implementation, debugging and review; top-tier for ambiguous or high-stakes reasoning. Escalates on failure instead of defaulting everything to the largest model. |
 | [`bug-hunt`](plugins/my-skills/skills/bug-hunt/SKILL.md) | Finds the most real bugs per token. **Pipeline mode** runs inside high-risk code tasks. **Round mode** hardens an existing codebase: findings ledger, deterministic gate (semgrep, bandit, pip-audit, branch coverage), risk map, one unit × one bug category per review pass, confirmation by failing test, bug-class elimination, mutation-based test pruning and a yield-based stop rule. |
 | [`omp`](plugins/my-skills/skills/omp/SKILL.md) | Delegates work from Claude Code to the [oh-my-pi](https://github.com/can1357/oh-my-pi) coding agent, so two harnesses with different models can work on one task. |
-| [`agy`](plugins/my-skills/skills/agy/SKILL.md) | Delegates work from Claude Code to the Antigravity CLI (`agy`) coding agent, with permission modes, resumable conversations and a table of known errors. (Turkish) |
-| [`ikinci-beyin-yaz`](plugins/my-skills/skills/ikinci-beyin-yaz/SKILL.md) | Writes decisions and lessons from any session into my Obsidian "second brain", a source-linked memory that is loaded back into agent context in later sessions. (Turkish) |
+| [`nvidia-nim`](plugins/my-skills/skills/nvidia-nim/SKILL.md) | Rules for running omp on the free NVIDIA NIM tier, where ~40 requests per minute are shared by everything using the key: low parallelism, no nested subagents, a stall watcher on omp's session file, resuming instead of restarting, and falling back to another model or a Claude subagent when a model drops. |
+| [`gorsel-uret`](plugins/my-skills/skills/gorsel-uret/SKILL.md) | Generates images (covers, illustrations, icons) through Antigravity's Gemini image model, since Claude cannot produce raster images itself. |
+| [`agy`](plugins/my-skills/skills/agy/SKILL.md) | Delegates work from Claude Code to the Antigravity CLI (`agy`) coding agent, with permission modes, resumable conversations and a table of known errors. |
+| [`ikinci-beyin-yaz`](plugins/my-skills/skills/ikinci-beyin-yaz/SKILL.md) | Writes decisions and lessons from any session into my Obsidian "second brain", a source-linked memory that is loaded back into agent context in later sessions. |
+
+All skill bodies are in English. Descriptions quote the Turkish phrases I actually type (for
+example "omp'ye sor") so the skills trigger on them.
 
 Most skills also ship an `agents/openai.yaml` with the display name, short description and
 default prompt Codex shows for the skill, so one skill body serves both agents.

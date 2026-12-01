@@ -1,67 +1,69 @@
 ---
 name: ikinci-beyin-yaz
-description: Batuhan'ın ikinci beynine (Obsidian vault ~/IkinciBeyin) herhangi bir projeden/oturumdan not yaz. "ikinci beyne yaz", "not al", "beyne kaydet", "bunu hatırla" isteklerinde ve anlamlı bir iş parçası bitip sonucu/kararı kalıcı kaydetmek gerektiğinde kullan. Vault içinde çalışıyorsan bunun yerine vault'un kendi `beyin` skill'i geçerlidir.
+description: Write notes to Batuhan's second brain (Obsidian vault ~/IkinciBeyin) from any project or session. Use for requests like "ikinci beyne yaz", "not al", "beyne kaydet", "bunu hatırla", and when a meaningful piece of work ends and its result or decision should be kept. When working inside the vault itself, the vault's own `beyin` skill applies instead.
 ---
 
-# İkinci beyne yazma (her oturumdan)
+# Writing to the second brain (from any session)
 
 Vault: `~/IkinciBeyin` (CLI: `python3 ~/IkinciBeyin/beyin.py --vault ~/IkinciBeyin ...`).
-Asıl ve ayrıntılı protokol: `~/IkinciBeyin/.agents/skills/beyin/SKILL.md`. Bu skill kısa yoldur; burada olmayan bir durumda (kişi notu ayrıntısı, görev sözleşmesi, compact, çakışma) onu oku.
+The full protocol lives in `~/IkinciBeyin/.agents/skills/beyin/SKILL.md`. This skill is the shortcut; for anything not covered here (person-note details, the task contract, compaction, conflicts) read that one.
 
-## 1. Neyi nereye yazacağına karar ver
+Notes in the vault are written in Turkish, like the user's own notes; the vault paths below are literal.
 
-| Bilgi | Hedef |
+## 1. Decide what goes where
+
+| Information | Target |
 |---|---|
-| Proje özeti, mimari, yapılanlar, kalanlar, kararlar | `knowledge/<proje>-proje-ozeti.md` (`kind: fact`, `project: <proje>`) |
-| Kullanıcının TEK projeye ait kuralı/düzeltmesi | `projects/<proje>/Kurallar.md` + `🔮 850-Companion/Kurallar.md`'ye tek satır işaretçi: `- [kapsam: <proje>] <proje> işinde önce projects/<proje>/Kurallar.md dosyasını oku.` |
-| Her işte geçerli kullanıcı kuralı | `🔮 850-Companion/Kurallar.md` (tarihli, 1–2 satır) |
-| Bu oturumun devir kartı | `🔮 850-Companion/Last-Session.md` en üstüne `## YYYY-MM-DD HH:MM · <etiket> · <session_id[:8]>`; ne yaptık / neden / `**Karar:**` satırları / açık / sonraki adım / bağlantılar. Yalnız KENDİ kartını düzenle, ≤3000 karakter. |
-| Süren açık konu | `🔮 850-Companion/Threads.md` → `## Active Threads` altında `### <konu>`; sahip + durum + sonraki adım, yerinde güncelle. Biten konu `## Closed Threads`'e tek satır. |
-| Kişi | `notes/kisiler/<ad-soyad>.md` (`kind: person`; ayrıntı asıl skill'de) |
-| Görev | `beyin.py task-create` (asıl skill'deki şema) |
-| Yeni knowledge notu | `knowledge/index.md`'ye tek satır ekle |
+| Project summary, architecture, what was done, what is left, decisions | `knowledge/<project>-proje-ozeti.md` (`kind: fact`, `project: <project>`) |
+| A user rule or correction that belongs to ONE project | `projects/<project>/Kurallar.md`, plus a one-line pointer in `🔮 850-Companion/Kurallar.md`: `- [kapsam: <project>] <project> işinde önce projects/<project>/Kurallar.md dosyasını oku.` |
+| A user rule that applies to all work | `🔮 850-Companion/Kurallar.md` (dated, 1–2 lines) |
+| This session's handoff card | Top of `🔮 850-Companion/Last-Session.md`: `## YYYY-MM-DD HH:MM · <label> · <session_id[:8]>`; what we did / why / `**Karar:**` lines / open items / next step / links. Edit ONLY your own card, ≤3000 characters. |
+| An ongoing open topic | `🔮 850-Companion/Threads.md` → `### <topic>` under `## Active Threads`; owner + status + next step, updated in place. A finished topic becomes one line under `## Closed Threads`. |
+| A person | `notes/kisiler/<first-last>.md` (`kind: person`; details in the main skill) |
+| A task | `beyin.py task-create` (schema in the main skill) |
+| A new knowledge note | Add one line to `knowledge/index.md` |
 
-Kullanıcının doğrudan söylediği karar/tercih çıkarım değildir; beklemeden yaz. Senin tahminin olgu diye yazılmaz.
+A decision or preference the user states directly is not an inference; write it without waiting to be asked. Your own guesses are not written down as facts.
 
-## 2. Yaz — yardımcı betikle
+## 2. Write with the helper script
 
-Var olan notları doğrudan dosya araçlarıyla DÜZENLEME. Betik sha'yı kendisi okur, `note-create` / `note-edit` çağırır, sonunda `sync` çalıştırır. Betik bu skill'in klasöründe `scripts/beyin_yaz.py`'dir (skill yüklenirken gösterilen base directory; yerel kurulumda `~/.agents/skills/ikinci-beyin-yaz`):
+Do NOT edit existing notes directly with file tools. The script reads the sha itself, calls `note-create` / `note-edit` and runs `sync` at the end. It is `scripts/beyin_yaz.py` in this skill's folder (the base directory shown when the skill loads; in the local install `~/.agents/skills/ikinci-beyin-yaz`):
 
 ```bash
-python3 <skill-klasörü>/scripts/beyin_yaz.py ops.json
+python3 <skill-folder>/scripts/beyin_yaz.py ops.json
 ```
 
-`ops.json` bir işlem listesidir (geçici dosyayı scratchpad'de tut):
+`ops.json` is a list of operations (keep the temporary file in the scratchpad):
 
 ```json
 [
   {"create": "knowledge/ornek-proje-ozeti.md", "text": "# Başlık\n\nGövde", "metadata": {"kind": "fact", "project": "ornek", "visibility": "internal"}},
   {"new": "projects/ornek/Kurallar.md", "content": "# Ornek kuralları\n\n- 2026-11-09: ...\n"},
-  {"edit": "🔮 850-Companion/Threads.md", "edits": [{"old": "tam bir kez geçen metin", "new": "yeni metin"}]}
+  {"edit": "🔮 850-Companion/Threads.md", "edits": [{"old": "text that occurs exactly once", "new": "new text"}]}
 ]
 ```
 
-- `create`: yeni `knowledge/` veya `notes/` kaydı (varsa reddedilir).
-- `new`: başka klasörde yeni dosya (ör. `projects/<proje>/Kurallar.md`); varsa reddedilir.
-- `edit`: var olan not; her `old` dosyada tam bir kez geçmeli. Önce `python3 ~/IkinciBeyin/beyin.py --vault ~/IkinciBeyin note-read "<yol>"` ile güncel metni gör.
-- Betik bir işlem başarısız olursa durur ve hangisi olduğunu söyler; çakışmada yeniden oku, metni koruyarak tekrar kur.
+- `create`: a new `knowledge/` or `notes/` record (refused if it exists).
+- `new`: a new file in another folder (for example `projects/<project>/Kurallar.md`); refused if it exists.
+- `edit`: an existing note; every `old` must occur exactly once in the file. Look at the current text first with `python3 ~/IkinciBeyin/beyin.py --vault ~/IkinciBeyin note-read "<path>"`.
+- If an operation fails, the script stops and says which one; on a conflict, re-read and rebuild the edit while keeping the other text.
 
-## 3. Kapanış: receipt
+## 3. Close with a receipt
 
 ```bash
 python3 ~/IkinciBeyin/beyin.py --vault ~/IkinciBeyin receipt --harness claude \
-  --event-id <konu-tarih-benzersiz> \
+  --event-id <topic-date-unique> \
   --summary "Ne kaydedildi ve sonuç.
 Öğrenilen: <tek cümle> | yok (<gerekçe>)" \
-  --ref <değişen vault-relative yol> --ref ...
+  --ref <changed vault-relative path> --ref ...
 ```
 
-`--harness` kullandığın istemciye göre (`claude`, `codex`, `opencode`...). Vault dışı sonuç varsa `--link https://...`. Çıktıda `"status": "succeeded"` görmeden kaydedildi deme.
+Set `--harness` to the client you are running in (`claude`, `codex`, `opencode`...). For results outside the vault add `--link https://...`. Do not say it was saved until the output shows `"status": "succeeded"`.
 
-## Yapma
+## Don't
 
-- Token, şifre, API anahtarı, öğrenci numarası, ham log veya transkript yazma.
-- Başka oturumların Last-Session kartını, eski bölümleri veya ilgisiz notları değiştirme.
-- `daily/v3/`, `knowledge/v3/outcomes.md`, `receipts/` dosyalarını elle düzenleme (otomatik üretilir).
-- Last-Session >3000 veya Threads >8000 karakteri aşıyorsa önce `beyin.py companion-compact` çalıştır.
-- Kullanıcı "hafızaya yazma" dediyse hiçbir şey yazma.
+- Write tokens, passwords, API keys, student numbers, raw logs or transcripts.
+- Change other sessions' Last-Session cards, older sections or unrelated notes.
+- Hand-edit `daily/v3/`, `knowledge/v3/outcomes.md` or `receipts/` (generated automatically).
+- If Last-Session exceeds 3000 or Threads exceeds 8000 characters, run `beyin.py companion-compact` first.
+- If the user said not to write to memory ("hafızaya yazma"), write nothing.
