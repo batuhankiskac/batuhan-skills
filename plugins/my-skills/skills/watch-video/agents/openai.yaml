@@ -1,0 +1,4 @@
+interface:
+  display_name: "Watch Video"
+  short_description: "Have Gemini watch a video file and report what it shows and sounds like"
+  default_prompt: "Use $watch-video to describe what happens in this video, with timestamps."

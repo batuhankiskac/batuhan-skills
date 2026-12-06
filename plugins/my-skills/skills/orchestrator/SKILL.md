@@ -19,8 +19,8 @@ adds startup cost, context cost and merge risk.
 | Goal | When | Shape |
 |---|---|---|
 | **Speed** (default) | two or more substantial, independent workstreams | parallel workers |
-| **Limit saving** | the user asks ("ucuz modda", "limit gitmesin", "başta opus altta haiku"), or the root runs on an expensive model and the task has mechanical parts | delegate even small pieces |
-| **Team mode** | the user asks ("takım modunda", "ekip gibi") on a large, open-ended task | use the `team-mode` skill instead of this one |
+| **Limit saving** | the user asks ("cheap mode", "save my limits", "expensive root, cheap workers"), or the root runs on an expensive model and the task has mechanical parts | delegate even small pieces |
+| **Team mode** | the user asks ("team mode", "work like a team") on a large, open-ended task | use the `team-mode` skill instead of this one |
 
 In team mode the team workflow already reviews per lane and at the end; do
 not add this skill's quality levels or a bug-hunt pipeline on top.

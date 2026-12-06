@@ -1,7 +1,7 @@
 export const meta = {
   name: 'team',
   description: 'Software-team pipeline: scout, blind ideas, judge, plan, build lanes with blind tests and review, integrate, final review, scope check',
-  whenToUse: 'Large, open-ended coding task the user explicitly ran in team mode (takım modu). args: {task, mode: "design"|"build"|"full", decision?, scout?, plan?, onlyLanes?, previousLanes?, maxLanes?, cheap?, models?, repo?, guard?}. Pass repo (absolute path of the checkout) when the session cwd is not the target repository, or when a scheduler runs the live checkout of the target; then repo points at a separate git worktree. guard is free-text hard limits sent to every agent along with repo.',
+  whenToUse: 'Large, open-ended coding task the user explicitly ran in team mode. args: {task, mode: "design"|"build"|"full", decision?, scout?, plan?, onlyLanes?, previousLanes?, maxLanes?, cheap?, models?, repo?, guard?}. Pass repo (absolute path of the checkout) when the session cwd is not the target repository, or when a scheduler runs the live checkout of the target; then repo points at a separate git worktree. guard is free-text hard limits sent to every agent along with repo.',
   phases: [
     { title: 'Check', detail: 'clean working tree before any edit' },
     { title: 'Scout', detail: 'map relevant code, test command, baseline failures' },

@@ -1,11 +1,11 @@
 ---
-name: gorsel-uret
-description: Generate images (article covers, illustrations, icons, social posts) through Antigravity's Gemini image model, because Claude cannot produce raster images itself. Use whenever a task needs a picture file - "görsel üret", "resim oluştur", "kapak görseli", "800x800 görsel", "illüstrasyon" - including batches for many articles. Not for charts or diagrams that code can draw (SVG, matplotlib).
+name: generate-image
+description: Generate images (article covers, illustrations, icons, social posts) through Antigravity's Gemini image model, because Claude cannot produce raster images itself. Use whenever a task needs a picture file ("generate an image", "make a cover image", "an 800x800 illustration"), including batches for many articles. Not for charts or diagrams that code can draw (SVG, matplotlib).
 ---
 
 # Image generation via Antigravity (Gemini)
 
-Batuhan's standing preference (2026-11-28): every image Claude needs is generated with Antigravity's Gemini models, not drawn with code or faked. Claude writes the prompt, agy generates, Claude checks the result.
+When a task needs a real picture, generate it with Antigravity's Gemini image model instead of drawing it with code or faking it. Claude writes the prompt, agy generates, Claude checks the result.
 
 ## How it works
 
@@ -22,7 +22,7 @@ cd "<output folder>" && agy -p "<task>" --print-timeout 10m --output-format json
 
 ## Writing the prompt
 
-Gemini is good at clean editorial illustrations. Say the subject, style, palette, composition and what must not appear. For a consistent set (one website, one series) fix a shared style line and reuse it in every prompt so the images look like a family. Defaults that usually work for health/editorial content: no text or letters in the image (models misspell, especially Turkish), no real people's faces or logos, no gore, needles or blood unless the user wants them, square composition with a clear central subject.
+Gemini is good at clean editorial illustrations. Say the subject, style, palette, composition and what must not appear. For a consistent set (one website, one series) fix a shared style line and reuse it in every prompt so the images look like a family. Defaults that usually work for health/editorial content: no text or letters in the image (models misspell, especially outside English), no real people's faces or logos, no gore, needles or blood unless the user wants them, square composition with a clear central subject.
 
 ## Check before handing over
 

@@ -1,6 +1,6 @@
 ---
 name: omp
-description: Send a message to, or hand a task to, the omp (oh-my-pi) coding agent on Batuhan's machine. Use for requests like "omp'ye sor", "omp'ye yaptır", "omp tarafındaki modele söyle/selam ver", "işi omp'ye ver", "omp ile dene". omp uses its own model (the default in its config); do not confuse it with Claude's own subagents.
+description: Send a message to, or hand a task to, the omp (oh-my-pi) coding agent installed on this machine. Use for requests like "ask omp", "have omp do it", "hand this to omp", "try it with omp". omp uses its own model (the default in its config); do not confuse it with Claude's own subagents.
 ---
 
 # Handing work to omp

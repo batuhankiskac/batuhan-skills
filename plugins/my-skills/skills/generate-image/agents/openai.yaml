@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Image"
+  short_description: "Generate raster images through Antigravity's Gemini image model"
+  default_prompt: "Use $generate-image to create an image for this task."

@@ -1,6 +1,6 @@
 ---
 name: team-mode
-description: Run a large, open-ended coding task like an automated software team (scout, blind idea proposals, judge, planner, parallel build lanes with blind testers and reviewers, integration, adversarial final review, scope check, retro). Use only when the user explicitly asks for team mode ("takım modunda yap", "ekip gibi çalış", "team mode"). Not for bug fixes, small tasks or limit saving; those use the orchestrator skill.
+description: Run a large, open-ended coding task like an automated software team (scout, blind idea proposals, judge, planner, parallel build lanes with blind testers and reviewers, integration, adversarial final review, scope check, retro). Use only when the user explicitly asks for team mode ("run this in team mode", "work like a team"). Not for bug fixes, small tasks or limit saving; those use the orchestrator skill.
 ---
 
 # Team mode
@@ -38,8 +38,8 @@ a line the guard agent dropped cannot hide a change.
 on sonnet.
 
 External agents (`omp`, `agy`) are not part of the team. Use them only when
-the user says so in the current request (for example "reviewer'ı agy
-yapsın"); then the root runs that role itself through the `omp` / `agy`
+the user says so in the current request (for example "let agy be the
+reviewer"); then the root runs that role itself through the `omp` / `agy`
 skill instead of the workflow stage. Never probe whether they are available.
 
 ## 1. Before starting
@@ -51,7 +51,7 @@ skill instead of the workflow stage. Never probe whether they are available.
    below) must be a git repo with a clean working tree; the workflow refuses
    to build otherwise. Do not stash or commit the user's work yourself; ask
    them to.
-3. The Workflow tool needs explicit opt-in; the user's "takım modu" request
+3. The Workflow tool needs explicit opt-in; the user's team mode request
    is that opt-in.
 
 ## 2. Run in two steps (default)
@@ -76,7 +76,8 @@ example `{ final: "opus", build: "haiku" }`), `maxFixLoops`, and `repo` /
 `guard` for a repository the session is not in (below).
 
 If the saved name `team` is not found, pass the script path instead:
-`Workflow({ scriptPath: "/Users/batuhankiskac/.claude/workflows/team.js", args: {...} })`
+`Workflow({ scriptPath: "<home>/.claude/workflows/team.js", args: {...} })`
+(absolute path; `~` is not expanded)
 (the canonical copy lives in the batuhan-skills repo under `workflows/team.js`).
 
 Write the task brief like for a colleague with no context: goal, constraints,

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Listen Audio"
+  short_description: "Have Gemini listen to an audio file and report what is in it"
+  default_prompt: "Use $listen-audio to transcribe and summarize this recording."

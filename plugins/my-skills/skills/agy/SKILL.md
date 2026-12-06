@@ -1,6 +1,6 @@
 ---
 name: agy
-description: Send a message to, or hand a task to, the agy (Antigravity CLI) coding agent on Batuhan's machine. Use for requests like "agy'ye sor", "agy'ye yaptır", "agy ile yap", "agy tarafındaki modele söyle/selam ver", "işi agy'ye ver", "Gemini'ye yaptır (agy)". agy uses its own model (default Gemini 4 Hydrogen); do not confuse it with Claude's own subagents or with omp.
+description: Send a message to, or hand a task to, the agy (Antigravity CLI) coding agent installed on this machine. Use for requests like "ask agy", "have agy do it", "hand this to agy", "let Gemini do it (through agy)". agy uses its own model (default Gemini 4 Hydrogen); do not confuse it with Claude's own subagents or with omp.
 ---
 
 # Handing work to agy

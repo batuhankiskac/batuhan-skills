@@ -38,12 +38,14 @@ summary:
 | [`bug-hunt`](plugins/my-skills/skills/bug-hunt/SKILL.md) | Finds the most real bugs per token. **Pipeline mode** runs inside high-risk code tasks. **Round mode** hardens an existing codebase: findings ledger, deterministic gate (semgrep, bandit, pip-audit, branch coverage), risk map, one unit × one bug category per review pass, confirmation by failing test, bug-class elimination, mutation-based test pruning and a yield-based stop rule. |
 | [`omp`](plugins/my-skills/skills/omp/SKILL.md) | Delegates work from Claude Code to the [oh-my-pi](https://github.com/can1357/oh-my-pi) coding agent, so two harnesses with different models can work on one task. |
 | [`nvidia-nim`](plugins/my-skills/skills/nvidia-nim/SKILL.md) | Rules for running omp on the free NVIDIA NIM tier, where ~40 requests per minute are shared by everything using the key: low parallelism, no nested subagents, a stall watcher on omp's session file, resuming instead of restarting, and falling back to another model or a Claude subagent when a model drops. |
-| [`gorsel-uret`](plugins/my-skills/skills/gorsel-uret/SKILL.md) | Generates images (covers, illustrations, icons) through Antigravity's Gemini image model, since Claude cannot produce raster images itself. |
+| [`generate-image`](plugins/my-skills/skills/generate-image/SKILL.md) | Generates images (covers, illustrations, icons) through Antigravity's Gemini image model, since Claude cannot produce raster images itself. |
+| [`watch-video`](plugins/my-skills/skills/watch-video/SKILL.md) | Has Gemini watch a video file (frames plus audio track) and report what happens with timestamps, since Claude cannot take video input. Includes the limits found in testing and how to spot-check a claim against an extracted frame. |
+| [`listen-audio`](plugins/my-skills/skills/listen-audio/SKILL.md) | Has Gemini listen to an audio file: transcripts, speakers, tone, music and sound events, since Claude cannot hear. |
 | [`agy`](plugins/my-skills/skills/agy/SKILL.md) | Delegates work from Claude Code to the Antigravity CLI (`agy`) coding agent, with permission modes, resumable conversations and a table of known errors. |
 | [`ikinci-beyin-yaz`](plugins/my-skills/skills/ikinci-beyin-yaz/SKILL.md) | Writes decisions and lessons from any session into my Obsidian "second brain", a source-linked memory that is loaded back into agent context in later sessions. |
 
-All skill bodies are in English. Descriptions quote the Turkish phrases I actually type (for
-example "omp'ye sor") so the skills trigger on them.
+Skills are written in English, descriptions included. The one exception is
+`ikinci-beyin-yaz`, whose trigger phrases stay in Turkish.
 
 Most skills also ship an `agents/openai.yaml` with the display name, short description and
 default prompt Codex shows for the skill, so one skill body serves both agents.
@@ -117,3 +119,7 @@ prompt text, not how a model reacts to it.
 
 These are personal working tools, tuned on my own projects and changed often. Thresholds such
 as the bug-hunt stop rule are starting values that get adjusted after real runs.
+
+## License
+
+[MIT](LICENSE)
