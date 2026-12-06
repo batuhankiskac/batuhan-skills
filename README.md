@@ -1,5 +1,7 @@
 # batuhan-skills
 
+![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-blueviolet) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 Agent skills I use every day with Claude Code and OpenAI Codex, packaged as a
 [Claude Code plugin marketplace](https://docs.claude.com/en/docs/claude-code/plugins). The same
 `SKILL.md` files also run in Codex.
