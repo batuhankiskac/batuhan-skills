@@ -44,6 +44,7 @@ summary:
 | [`watch-video`](plugins/my-skills/skills/watch-video/SKILL.md) | Has Gemini watch a video file (frames plus audio track) and report what happens with timestamps, since Claude cannot take video input. Includes the limits found in testing and how to spot-check a claim against an extracted frame. |
 | [`listen-audio`](plugins/my-skills/skills/listen-audio/SKILL.md) | Has Gemini listen to an audio file: transcripts, speakers, tone, music and sound events, since Claude cannot hear. |
 | [`agy`](plugins/my-skills/skills/agy/SKILL.md) | Delegates work from Claude Code to the Antigravity CLI (`agy`) coding agent, with permission modes, resumable conversations and a table of known errors. |
+| [`vibe`](plugins/my-skills/skills/vibe/SKILL.md) | Delegates work from Claude Code to the Mistral Vibe CLI (`vibe`) coding agent in headless mode, with turn/time/price limits, read-only and edit modes, resumable sessions and a table of known outputs. |
 | [`ikinci-beyin-yaz`](plugins/my-skills/skills/ikinci-beyin-yaz/SKILL.md) | Writes decisions and lessons from any session into my Obsidian "second brain", a source-linked memory that is loaded back into agent context in later sessions. |
 
 Skills are written in English, descriptions included. The one exception is
